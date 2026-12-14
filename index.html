@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery Accounts</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#687582;--green:#147d55;--blue:#2856a5;--line:#e5eaf0;--red:#c2413b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Malayalam",sans-serif}
+header{background:linear-gradient(120deg,#123d31,#1c6b50);color:#fff;padding:25px 16px 30px}
+.wrap{max-width:1050px;margin:auto;padding:0 15px}h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#d8eee4;font-size:14px}
+main{padding:20px 0 50px}.datebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+input,button{font:inherit}input{width:100%;padding:11px;border:1px solid #ccd5df;border-radius:10px;background:#fff;color:var(--ink)}
+.datebar input{width:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px #162b3b08}
+.card h2{font-size:18px;margin:0 0 14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+.total{margin-top:13px;padding:12px;border-radius:11px;background:#edf7f1;display:flex;justify-content:space-between;align-items:center;font-weight:650}.total strong{font-size:20px;color:var(--green)}
+.shop-best h2{color:var(--green)}.shop-royal h2{color:var(--blue)}
+.virippu{margin-top:15px}.virippu h2{color:#8b5a13}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--green);color:white;font-weight:650;cursor:pointer}.btn.secondary{background:#e8edf3;color:#243342}.btn.danger{background:#fff0ef;color:var(--red)}
+.summary{margin-top:16px;background:#142d25;color:#fff;border-radius:16px;padding:18px}.summary h2{margin:0 0 13px;font-size:18px}.sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sumitem{background:#ffffff12;padding:12px;border-radius:11px}.sumitem small{display:block;color:#c9ddd4}.sumitem b{font-size:19px;display:block;margin-top:4px}
+.history{margin-top:17px}.history h2{font-size:18px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.sumgrid{grid-template-columns:1fr 1fr}.fields{gap:9px}.card{padding:14px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🏪 Bakery Accounts</h1><p>BEST BAKERY · ROYAL BAKERY · COMMON VIRIPPU</p></div></header>
+<main class="wrap">
+<div class="datebar"><div><b>ദിവസത്തെ കണക്ക്</b><div class="note" style="margin:3px 0 0">തീയതി തിരഞ്ഞെടുക്കുക, കണക്കുകൾ ചേർക്കുക.</div><div id="saveStatus" class="note" role="status">ഓട്ടോ സേവ് തയ്യാറാകുന്നു…</div></div><input id="date" type="date" aria-label="തീയതി"></div>
+<div class="grid">
+<section class="card shop-best">
+<h2>🟢 BEST BAKERY</h2>
+<div class="fields">
+<div class="field"><label for="bestExpense">ഇന്നത്തെ ചെലവ് (₹)</label><input id="bestExpense" type="number" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="bestCash">ഇന്നത്തെ Cash (₹)</label><input id="bestCash" type="number" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="bestGpay">ഇന്നത്തെ GPay (₹)</label><input id="bestGpay" type="number" min="0" step="0.01" placeholder="0"></div>
+</div>
+<div class="total"><span>BEST Total Balance</span><strong id="bestTotal">₹0.00</strong></div>
+</section>
+<section class="card shop-royal">
+<h2>🔵 ROYAL BAKERY</h2>
+<div class="fields">
+<div class="field"><label for="royalExpense">ഇന്നത്തെ ചെലവ് (₹)</label><input id="royalExpense" type="number" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="royalCash">ഇന്നത്തെ Cash (₹)</label><input id="royalCash" type="number" min="0" step="0.01" placeholder="0"></div>
+<div class="field"><label for="royalGpay">ഇന്നത്തെ GPay (₹)</label><input id="royalGpay" type="number" min="0" step="0.01" placeholder="0"></div>
+</div>
+<div class="total"><span>ROYAL Total Balance</span><strong id="royalTotal">₹0.00</strong></div>
+</section>
+</div>
+<section class="card virippu">
+<h2>🧾 COMMON VIRIPPU</h2>
+<div class="fields">
+<div class="field"><label for="virippuCash">വിരിപ്പിലെ Cash (Shop Cash Balance-ൽ നിന്ന് Auto) (₹)</label><input id="virippuCash" type="number" min="0" step="0.01" placeholder="0" readonly></div>
+<div class="field"><label for="virippuExpense">വിരിപ്പിലെ ചെലവ് (₹)</label><input id="virippuExpense" type="number" min="0" step="0.01" placeholder="0"></div>
+</div>
+<div class="total"><span>Common Virippu Total</span><strong id="virippuNet">₹0.00</strong></div>
+</section>
+<div class="actions">
+<button class="btn" id="save">കണക്ക് Save ചെയ്യുക</button>
+<button class="btn secondary" id="clear">ഈ ദിവസത്തെ വിവരങ്ങൾ Clear</button>
+<button class="btn secondary" id="export">കണക്കുകൾ CSV ആയി Download</button>
+<button class="btn" id="whatsapp" style="background:#168b50">WhatsApp-ൽ Share ചെയ്യുക</button>
+</div>
+<section class="summary">
+<h2>📊 TOTAL SUMMARY</h2>
+<div class="sumgrid">
+<div class="sumitem"><small>BEST Total</small><b id="sumBest">₹0.00</b></div>
+<div class="sumitem"><small>ROYAL Total</small><b id="sumRoyal">₹0.00</b></div>
+<div class="sumitem"><small>ആകെ Shop Balance</small><b id="sumShops">₹0.00</b></div>
+<div class="sumitem"><small>BEST GPay</small><b id="sumBestG">₹0.00</b></div>
+<div class="sumitem"><small>ROYAL GPay</small><b id="sumRoyalG">₹0.00</b></div>
+<div class="sumitem"><small>വിരിപ്പ് Balance (തുടക്കം മുതൽ)</small><b id="sumVirippu">₹0.00</b></div>
+</div>
+<div class="note" style="color:#d1e0d9">കുറിപ്പ്: BEST, ROYAL എന്നിവയുടെ Cash Balance വിരിപ്പിലേക്ക് സ്വയം ചേർക്കും. Virippu Balance = രണ്ട് ഷോപ്പുകളുടെയും Cash − വിരിപ്പിലെ ചെലവ്. Grand Total-ൽ Cash ഇരട്ടിയായി കൂട്ടില്ല.</div>
+</section>
+<section class="card history">
+<h2>📅 പഴയ ദിവസങ്ങളിലെ കണക്കുകൾ</h2>
+<div class="tablewrap"><table><thead><tr><th>തീയതി</th><th>BEST Total</th><th>ROYAL Total</th><th>BEST GPay</th><th>ROYAL GPay</th><th>Virippu Cash</th></tr></thead><tbody id="historyBody"><tr><td colspan="6">ഇതുവരെ കണക്കുകൾ Save ചെയ്തിട്ടില്ല.</td></tr></tbody></table></div>
+</section>
+<p class="note">കണക്കുകൾ auto-save ചെയ്യാൻ ഈ ഫയൽ Safari/Chrome-ൽ തുറക്കുക. ChatGPT-യുടെ file preview-ൽ JavaScript/Save പ്രവർത്തിക്കണമെന്നില്ല. ഈ ഫോണിലെ browser-ൽ മാത്രമാണ് ഇപ്പോൾ Save; Browser data clear ചെയ്താൽ കണക്കുകൾ നഷ്ടപ്പെടാം. സ്ഥിരമായ backup-നായി online database വേണം.</p>
+</main>
+<script>
+const ids=['bestExpense','bestCash','bestGpay','royalExpense','royalCash','royalGpay','virippuCash','virippuExpense'];
+const $=id=>document.getElementById(id), num=id=>Math.max(0,Number($(id).value)||0), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$('date').value=today();
+let records={};
+const STORAGE_KEY='bakeryAccountsV1';
+function setStatus(message, bad=false){const el=$('saveStatus');if(el){el.textContent=message;el.style.color=bad?'#b42318':'#147d55';}}
+function readRecords(){try{const raw=localStorage.getItem(STORAGE_KEY);records=raw?JSON.parse(raw):{};if(!records||typeof records!=='object')records={};setStatus('ഓട്ടോ സേവ് പ്രവർത്തിക്കുന്നു ✓');}catch(e){records={};setStatus('ഈ preview-ൽ Save അനുവദിക്കുന്നില്ല. Safari-ൽ തുറക്കുക.',true);}}
+function persistRecords(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records));setStatus('Saved ✓');return true;}catch(e){setStatus('Save ആയില്ല. Safari-ൽ തുറക്കുക.',true);return false;}}
+readRecords();
+function dataFromForm(){let d={};ids.forEach(id=>d[id]=num(id));d.virippuCash=d.bestCash+d.royalCash;return d}
+function fill(d={}){ids.filter(id=>id!=='virippuCash').forEach(id=>$(id).value=d[id]||'');calculate()}
+function calculate(){
+ let d=dataFromForm();$('virippuCash').value=d.virippuCash;let bt=d.bestCash+d.bestGpay, rt=d.royalCash+d.royalGpay, vn=d.virippuCash-d.virippuExpense;
+ $('bestTotal').textContent=money(bt);$('royalTotal').textContent=money(rt);$('virippuNet').textContent=money(vn);
+ $('sumBest').textContent=money(bt);$('sumRoyal').textContent=money(rt);$('sumShops').textContent=money(bt+rt);
+ $('sumBestG').textContent=money(d.bestGpay);$('sumRoyalG').textContent=money(d.royalGpay);
+ $('sumVirippu').textContent=money(vn);
+}
+function renderHistory(){
+ let keys=Object.keys(records).sort().reverse(), body=$('historyBody');
+ if(!keys.length){body.innerHTML='<tr><td colspan="6">ഇതുവരെ കണക്കുകൾ Save ചെയ്തിട്ടില്ല.</td></tr>';return}
+ body.innerHTML=keys.map(k=>{let d=records[k],b=d.bestCash+d.bestGpay,r=d.royalCash+d.royalGpay,v=d.virippuCash-(d.virippuExpense||0);return `<tr><td>${k}</td><td>${money(b)}</td><td>${money(r)}</td><td>${money(d.bestGpay)}</td><td>${money(d.royalGpay)}</td><td>${money(v)}</td></tr>`}).join('');
+}
+function loadDate(){fill(records[$('date').value]||{});calculate()}
+function saveCurrentDay(showMessage=false){let key=$('date').value;if(!key)return false;records[key]=dataFromForm();const ok=persistRecords();renderHistory();if(showMessage&&ok)alert('കണക്ക് Save ചെയ്തു!');return ok;}
+ids.filter(id=>id!=='virippuCash').forEach(id=>$(id).addEventListener('input',()=>{calculate();saveCurrentDay(false);}));
+$('date').addEventListener('change',loadDate);
+$('save').addEventListener('click',()=>saveCurrentDay(true));
+$('clear').addEventListener('click',()=>{if(!confirm('ഈ ദിവസത്തെ വിവരങ്ങൾ Clear ചെയ്യട്ടേ?'))return;ids.forEach(id=>$(id).value='');delete records[$('date').value];persistRecords();renderHistory();calculate()});
+$('whatsapp').addEventListener('click',()=>{
+ let d=dataFromForm(), date=$('date').value, best=d.bestCash+d.bestGpay, royal=d.royalCash+d.royalGpay, virippu=d.virippuCash-d.virippuExpense;
+ let grand=d.bestGpay+d.royalGpay+virippu;
+ let msg=`🏪 BAKERY DAILY ACCOUNTS\n📅 Date: ${date}\n\n🟢 BEST BAKERY\nഇന്നത്തെ ചെലവ്: ${money(d.bestExpense)}\nCash: ${money(d.bestCash)}\nGPay: ${money(d.bestGpay)}\nTotal: ${money(best)}\n\n🔵 ROYAL BAKERY\nഇന്നത്തെ ചെലവ്: ${money(d.royalExpense)}\nCash: ${money(d.royalCash)}\nGPay: ${money(d.royalGpay)}\nTotal: ${money(royal)}\n\n🧾 COMMON VIRIPPU\nവിരിപ്പിലെ Cash (BEST + ROYAL Cash): ${money(d.virippuCash)}\nവിരിപ്പിലെ ചെലവ്: ${money(d.virippuExpense)}\nBalance: ${money(virippu)}\n\n💰 GRAND TOTAL: ${money(grand)}\n\nGenerated by Bakery Accounts`;
+ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+});
+$('export').addEventListener('click',()=>{let cols=['Date',...ids,'BEST Total','ROYAL Total','Virippu Net'];let rows=Object.keys(records).sort().map(k=>{let d=records[k];return [k,...ids.map(id=>d[id]||0),d.bestCash+d.bestGpay,d.royalCash+d.royalGpay,d.virippuCash-(d.virippuExpense||0)]});let csv=[cols,...rows].map(r=>r.join(',')).join('\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bakery-accounts.csv';a.click();URL.revokeObjectURL(a.href)});
+loadDate();renderHistory();
+</script>
+</body></html>
